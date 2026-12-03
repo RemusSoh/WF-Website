@@ -1,0 +1,8 @@
+/* Keep initial markup identical on server and client. CSS handles the user's
+   motion preference before paint, including changes while the page is open. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

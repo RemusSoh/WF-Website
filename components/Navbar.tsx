@@ -10,6 +10,7 @@ const navItems = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
+  { label: "About Us", href: "/about" },
 ];
 
 export function Navbar() {
@@ -66,11 +67,12 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-8 lg:flex">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
               className={`text-sm font-semibold transition hover:text-white ${
                 pathname === item.href ? "text-white" : "text-white/78"
               }`}
@@ -88,7 +90,7 @@ export function Navbar() {
         </nav>
 
         <button
-          className="grid h-11 w-11 place-items-center border border-white/20 text-white transition hover:bg-white/10 md:hidden"
+          className="grid h-11 w-11 place-items-center border border-white/20 text-white transition hover:bg-white/10 lg:hidden"
           type="button"
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isOpen}
@@ -103,7 +105,7 @@ export function Navbar() {
       </div>
 
       <div
-        className={`md:hidden ${
+        className={`lg:hidden ${
           isOpen
             ? "pointer-events-auto max-h-[calc(100vh-5rem)] opacity-100"
             : "pointer-events-none max-h-0 opacity-0"
@@ -114,6 +116,7 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
               className={`border-b border-white/10 py-4 text-base font-semibold transition hover:text-white ${
                 pathname === item.href ? "text-white" : "text-white/82"
               }`}
