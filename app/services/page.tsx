@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { ImageFrame } from "@/components/ImageFrame";
-import { SectionReveal } from "@/components/SectionReveal";
+import { AboutReveal } from "@/components/AboutReveal";
+import { ServiceGallery } from "@/components/ServiceGallery";
+import { serviceGalleries } from "@/components/serviceGalleries";
 import { services } from "@/components/siteContent";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export default function ServicesPage() {
     <main className="bg-[#071827] text-white">
       <section className="px-5 pb-16 pt-36 sm:px-8 lg:pt-44">
         <div className="mx-auto max-w-7xl">
-          <SectionReveal className="max-w-4xl">
+          <AboutReveal className="max-w-4xl">
             <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#f0a45f]">
               Services
             </p>
@@ -28,33 +29,28 @@ export default function ServicesPage() {
               supports projects from planning through handover with clear
               communication, safety, and workmanship.
             </p>
-          </SectionReveal>
+          </AboutReveal>
         </div>
       </section>
 
       <section className="px-5 pb-24 sm:px-8">
-        <div className="mx-auto grid max-w-7xl gap-10">
+        <div className="mx-auto grid max-w-7xl gap-12 sm:gap-16">
           {services.map((service, index) => {
-            const Icon = service.icon;
             const isReversed = index % 2 === 1;
+            const gallery = serviceGalleries[index];
 
             return (
-              <SectionReveal key={service.title}>
-                <article className="grid overflow-hidden border border-white/10 bg-[#0d2b42] lg:grid-cols-2">
-                  <div className={isReversed ? "lg:order-2" : ""}>
-                    <ImageFrame
-                      src={service.image}
-                      alt={service.title}
-                      label={`${service.title}: replace ${service.image}`}
-                      className="min-h-[300px] lg:min-h-[520px]"
+              <AboutReveal key={service.title}>
+                <article className="grid items-center gap-8 border border-white/10 bg-[#0d2b42] p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
+                  <div className={`min-w-0 ${isReversed ? "lg:order-2" : ""}`}>
+                    <ServiceGallery
+                      title={service.title}
+                      photos={gallery.photos}
+                      layout={gallery.layout}
                     />
                   </div>
-                  <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-                    <Icon
-                      className="h-8 w-8 text-[#f0a45f]"
-                      aria-hidden="true"
-                    />
-                    <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-[#f0a45f]">
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#f0a45f]">
                       0{index + 1}
                     </p>
                     <h2 className="mt-4 text-3xl font-black tracking-normal sm:text-4xl">
@@ -75,7 +71,7 @@ export default function ServicesPage() {
                     </ul>
                   </div>
                 </article>
-              </SectionReveal>
+              </AboutReveal>
             );
           })}
         </div>

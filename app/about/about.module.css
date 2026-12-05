@@ -1,0 +1,20 @@
+.gallery {
+  --gallery-gap: 1.5rem;
+  display: grid;
+  gap: var(--gallery-gap);
+}
+
+@media (min-width: 48rem) {
+  .gallery {
+    /* With 1px borders, match the full portrait height to both landscapes + gap:
+       (L - 2) * 1600/1443 + 2 = 2 * ((R - 2) * 1200/1600 + 2) + gap.
+       L + R = gallery width - gap. Solving gives these width/gap coefficients.
+       No fixed heights or image cropping are needed. */
+    grid-template-columns:
+      calc(
+        (100% - var(--gallery-gap)) * 0.5749767565 +
+        var(--gallery-gap) * 0.3833178377 + 0.4667286492px
+      )
+      minmax(0, 1fr);
+  }
+}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { AwardPresentation } from "./AwardPresentation";
 
 type Award = {
   title: string;
@@ -169,6 +170,7 @@ export function Achievements() {
             );
           })}
         </div>
+        <AwardPresentation />
       </div>
 
       {selectedAward ? (

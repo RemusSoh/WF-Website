@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { AboutReveal } from "@/components/AboutReveal";
+import styles from "./about.module.css";
 
 export const metadata: Metadata = {
   title: "About Us | WF2 Engineering",
@@ -39,14 +40,14 @@ export default function AboutPage() {
       </section>
 
       <section aria-label="The people of WF2 Engineering" className="px-5 pb-24 sm:px-8">
-        <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-[0.45fr_0.55fr]">
-          <AboutReveal className="flex items-center overflow-hidden border border-white/10 bg-[#0d2b42] md:row-span-2">
+        <div className={`${styles.gallery} mx-auto max-w-7xl`}>
+          <AboutReveal className="overflow-hidden border border-white/10 bg-[#0d2b42] md:row-span-2">
             <Image
               src="/images/about/wf2-team.jpeg"
               alt="WF2 team in company uniforms posing together beneath the company logos"
               width={1443}
               height={1600}
-              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 45vw, 537px"
+              sizes="(max-width: 767px) 100vw, (max-width: 1343px) 58vw, 730px"
               className="h-auto w-full"
             />
           </AboutReveal>
@@ -56,7 +57,7 @@ export default function AboutPage() {
               alt="WF2 team members spending time together at a company gathering"
               width={1600}
               height={1200}
-              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 55vw, 655px"
+              sizes="(max-width: 767px) 100vw, (max-width: 1343px) 42vw, 523px"
               className="h-auto w-full"
             />
           </AboutReveal>
@@ -66,7 +67,7 @@ export default function AboutPage() {
               alt="WF2 team members taking part in a company tradition together"
               width={1600}
               height={1200}
-              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 55vw, 655px"
+              sizes="(max-width: 767px) 100vw, (max-width: 1343px) 42vw, 523px"
               className="h-auto w-full"
             />
           </AboutReveal>
